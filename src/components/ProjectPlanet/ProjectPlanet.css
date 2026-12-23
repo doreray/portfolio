@@ -4,12 +4,18 @@
   position: absolute;
   width: var(--planet-size);
   height: var(--planet-size);
+  transform: translateX(-3vw) scale(0.85);
   padding: 0;
   border: 0;
   background: transparent;
   border-radius: 50%;
   overflow: visible;
   cursor: pointer;
+}
+
+.planet:hover,
+.planet.selected {
+  transform: translateX(-3vw) scale(0.85);
 }
 
 .planet-surface {
@@ -346,12 +352,12 @@
 /* RESPONSIVE */
 @media (max-width: 800px) {
   .planet {
-    transform: scale(0.72);
+    transform: translateX(-6vw) scale(0.53856);
   }
 
   .planet:hover,
   .planet.selected {
-    transform: scale(0.78);
+    transform: translateX(-6vw) scale(0.58344);
   }
 }
 

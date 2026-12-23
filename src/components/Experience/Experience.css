@@ -1,7 +1,7 @@
 .experience {
   min-height: 100vh;
   scroll-snap-align: start;
-  padding: 112px 10vw 70px;
+  padding: 92px 10vw 36px;
   background:
     linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
     #080b0a;
@@ -9,7 +9,7 @@
 }
 
 .experience-heading {
-  margin-bottom: 52px;
+  margin-bottom: 28px;
 }
 
 .experience-list {
@@ -22,14 +22,14 @@
   grid-template-columns: 92px 1fr auto;
   gap: 28px;
   align-items: center;
-  min-height: 150px;
+  min-height: 112px;
   border-bottom: 1px solid rgba(224,175,14,.35);
 }
 
 .company-logo {
   display: grid;
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
   place-items: center;
   overflow: visible;
   background: transparent;
@@ -42,13 +42,13 @@
 }
 
 .company-logo--wide {
-  width: 112px;
-  height: 72px;
+  width: 94px;
+  height: 60px;
 }
 
 .company-logo--msu {
-  width: 82px;
-  height: 82px;
+  width: 68px;
+  height: 68px;
 }
 
 .experience-copy h3 {
@@ -76,27 +76,27 @@
 
 @media (max-width: 700px) {
   .experience {
-    padding: 96px 24px 48px;
+    padding: 88px 24px 32px;
   }
 
   .experience-entry {
-    grid-template-columns: 72px 1fr;
-    gap: 18px;
-    padding: 22px 0;
+    grid-template-columns: 28vw 1fr;
+    gap: 4vw;
+    padding: 14px 0;
   }
 
   .company-logo {
-    width: 58px;
-    height: 58px;
+    width: 16vw;
+    height: 16vw;
   }
 
   .company-logo--wide {
-    width: 92px;
+    width: 26vw;
   }
 
   .company-logo--msu {
-    width: 68px;
-    height: 68px;
+    width: 20vw;
+    height: 20vw;
   }
 
   .experience-entry time {

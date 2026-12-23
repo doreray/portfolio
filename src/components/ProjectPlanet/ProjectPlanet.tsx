@@ -20,6 +20,15 @@ const planetVariants = [
   'satellites',
 ]
 
+function hasMoon(name: string) {
+  const hash = [...name].reduce(
+    (total, character) => total + character.charCodeAt(0),
+    0,
+  )
+
+  return hash % 5 === 0
+}
+
 function getPlanetVariant(name: string) {
   const lowerName = name.toLowerCase()
 
@@ -45,9 +54,10 @@ function getMoonStyle(name: string, planetSize: number): CSSProperties {
     0,
   )
 
-  const angle = ((hash * 47) % 360) * (Math.PI / 180)
-  const distance = planetSize * (0.62 + ((hash % 5) * 0.09))
-  const moonSize = planetSize * (0.12 + ((hash % 4) * 0.025))
+  const angles = [210, 255, 300, 150, 180, 120]
+  const angle = (angles[hash % angles.length] * Math.PI) / 180
+  const distance = planetSize * (0.68 + ((hash % 4) * 0.11))
+  const moonSize = planetSize * (0.14 + ((hash % 5) * 0.025))
 
   return {
     '--moon-size': `${moonSize}px`,
@@ -90,7 +100,7 @@ function ProjectPlanet({ project, selected, onSelect }: ProjectPlanetProps) {
         </>
       )}
 
-      {variant === 'moon' && (
+      {(variant === 'moon' || hasMoon(project.name)) && (
         <span className="orbiting-moon" style={moonStyle} />
       )}
 

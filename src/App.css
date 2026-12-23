@@ -7,6 +7,14 @@ main {
   scrollbar-color: #e0af0e #080b0a;
 }
 
+@media (max-width: 800px) {
+  main {
+    height: auto;
+    overflow-y: visible;
+    scroll-snap-type: none;
+  }
+}
+
 .intro,
 .projects {
   position: relative;
