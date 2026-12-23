@@ -20,15 +20,15 @@
 }
 
 .section-heading > p:last-child {
-  width: max-content;
-  max-width: none;
+  width: fit-content;
+  max-width: 100%;
   color: #77827c;
   font-family: 'DM Mono', monospace;
   font-size: 9px;
   line-height: 1.7;
   text-transform: uppercase;
   letter-spacing: .12em;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .star-field {
