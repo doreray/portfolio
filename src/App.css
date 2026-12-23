@@ -1,0 +1,24 @@
+main {
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #e0af0e #080b0a;
+}
+
+.intro,
+.projects {
+  position: relative;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  color: #e0af0e;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+}

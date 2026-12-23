@@ -1,0 +1,105 @@
+
+import type { CSSProperties } from 'react'
+import type { Project } from '../../types/project'
+import './ProjectPlanet.css'
+
+type ProjectPlanetProps = {
+  project: Project
+  selected: boolean
+  onSelect: () => void
+}
+
+const planetVariants = [
+  'ringed',
+  'ringed',
+  'ringed',
+  'ringed',
+  'moon',
+  'storm',
+  'asteroids',
+  'satellites',
+]
+
+function getPlanetVariant(name: string) {
+  const lowerName = name.toLowerCase()
+
+  if (
+    lowerName.includes('adaptive driving beam') ||
+    lowerName.includes('ride-sharing') ||
+    lowerName.includes('ride sharing')
+  ) {
+    return 'ringed'
+  }
+
+  const hash = [...name].reduce(
+    (total, character) => total + character.charCodeAt(0),
+    0,
+  )
+
+  return planetVariants[hash % planetVariants.length]
+}
+
+function getMoonStyle(name: string, planetSize: number): CSSProperties {
+  const hash = [...name].reduce(
+    (total, character) => total + character.charCodeAt(0),
+    0,
+  )
+
+  const angle = ((hash * 47) % 360) * (Math.PI / 180)
+  const distance = planetSize * (0.62 + ((hash % 5) * 0.09))
+  const moonSize = planetSize * (0.12 + ((hash % 4) * 0.025))
+
+  return {
+    '--moon-size': `${moonSize}px`,
+    '--moon-x': `${Math.cos(angle) * distance}px`,
+    '--moon-y': `${Math.sin(angle) * distance}px`,
+  } as CSSProperties
+}
+
+function ProjectPlanet({ project, selected, onSelect }: ProjectPlanetProps) {
+  const position = Object.fromEntries(
+    project.position.split(';').map((rule) => {
+      const [key, value] = rule.split(':')
+      return [key.trim(), value.trim()]
+    }),
+  )
+
+  const style = {
+    ...position,
+    '--planet-accent': project.accent,
+    '--planet-size': `${project.size}px`,
+  } as CSSProperties
+
+  const variant = getPlanetVariant(project.name)
+  const moonStyle = getMoonStyle(project.name, project.size)
+
+  return (
+    <button
+      className={`planet planet--${variant} ${selected ? 'selected' : ''}`}
+      style={style}
+      type="button"
+      onClick={onSelect}
+      aria-label={`Dock with ${project.name}`}
+    >
+      <span className="planet-surface" />
+
+      {variant === 'ringed' && (
+        <>
+          <span className="planet-ring planet-ring-back" />
+          <span className="planet-ring planet-ring-front" />
+        </>
+      )}
+
+      {variant === 'moon' && (
+        <span className="orbiting-moon" style={moonStyle} />
+      )}
+
+      <span className="planet-tooltip">
+        <small>Planet identified</small>
+        <span className="planet-tooltip-name">{project.name}</span>
+      </span>
+    </button>
+  )
+}
+
+export default ProjectPlanet

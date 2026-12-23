@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&display=swap');
+
+@font-face {
+  font-family: 'Tomorrow';
+  src: url('./assets/fonts/Tomorrow/Tomorrow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tomorrow';
+  src: url('./assets/fonts/Tomorrow/Tomorrow-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Afacad Flux';
+  src: url('./assets/fonts/Afacad_Flux/AfacadFlux-VariableFont_slnt,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: oblique 0deg 12deg;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'Afacad Flux', sans-serif;
+  color: #eef4ed;
+  background: #080b0a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #080b0a; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, a { font: inherit; }
+a { color: inherit; }
+
+@media (pointer: fine) {
+  html, body, a, button, [role='button'], * { cursor: none !important; }
+}

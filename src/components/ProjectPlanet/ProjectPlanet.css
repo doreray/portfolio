@@ -1,0 +1,366 @@
+
+/* BASE PLANET */
+.planet {
+  position: absolute;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.planet-surface {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--planet-accent), white 20%);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 32% 25%,
+      color-mix(in srgb, var(--planet-accent), white 25%),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 75% 85%,
+      rgba(0, 0, 0, 0.38),
+      transparent 65%
+    ),
+    var(--planet-accent);
+  box-shadow:
+    inset -28px -18px 38px rgba(0, 0, 0, 0.55),
+    0 0 38px color-mix(in srgb, var(--planet-accent), transparent 68%);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* SUBTLE SURFACE SCANLINES */
+.planet-surface::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 7px,
+    rgba(255, 255, 255, 0.07) 8px 9px
+  );
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
+  transition: opacity 0.2s ease;
+}
+
+.planet:hover .planet-surface,
+.planet.selected .planet-surface {
+  transform: scale(1.08);
+  box-shadow:
+    inset -28px -18px 38px rgba(0, 0, 0, 0.55),
+    0 0 18px #17f510d2,
+    0 0 55px rgba(120, 255, 168, 0.28);
+  filter: saturate(0.75) hue-rotate(35deg);
+}
+
+.planet:hover .planet-surface::after,
+.planet.selected .planet-surface::after,
+.planet:focus-visible .planet-surface::after {
+  border-color: rgba(120, 255, 168, 0.72);
+  opacity: 1;
+}
+
+/* RINGED PLANETS */
+.planet--ringed .planet-surface::before {
+  content: none;
+}
+
+.planet-ring {
+  position: absolute;
+  width: 165%;
+  height: 46%;
+  left: -32%;
+  top: 27%;
+  border: 8px solid color-mix(in srgb, var(--planet-accent), white 35%);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  pointer-events: none;
+  box-shadow: 0 0 9px color-mix(in srgb, var(--planet-accent), transparent 45%);
+}
+
+.planet-ring-back {
+  z-index: 0;
+  clip-path: inset(0 0 50% 0);
+  opacity: 0.7;
+}
+
+.planet-ring-front {
+  z-index: 2;
+  clip-path: inset(50% 0 0 0);
+  opacity: 0.95;
+}
+
+/* STATIONARY ROCKY MOONS */
+.orbiting-moon {
+  position: absolute;
+  z-index: 2;
+  width: var(--moon-size);
+  height: var(--moon-size);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%)
+    translate(var(--moon-x), var(--moon-y));
+  border-radius: 50%;
+  overflow: hidden;
+
+  background:
+    /* Main surface lighting */
+    radial-gradient(
+      circle at 28% 25%,
+      #d6d6d2 0%,
+      #a8a9a5 35%,
+      transparent 65%
+    ),
+
+    /* Large crater */
+    radial-gradient(
+      circle at 68% 35%,
+      #686b6a 0%,
+      #858784 13%,
+      transparent 24%
+    ),
+
+    /* Smaller crater */
+    radial-gradient(
+      circle at 35% 72%,
+      #626564 0%,
+      #929491 10%,
+      transparent 20%
+    ),
+
+    /* Additional surface texture */
+    radial-gradient(
+      circle at 78% 76%,
+      #777a77 0%,
+      transparent 17%
+    ),
+
+    radial-gradient(
+      circle at 45% 45%,
+      #b3b4b0 0%,
+      #898c89 60%,
+      #565a59 100%
+    );
+
+  box-shadow:
+    inset -5px -5px 9px rgba(0, 0, 0, 0.6),
+    inset 3px 3px 5px rgba(255, 255, 255, 0.16),
+    0 0 7px rgba(200, 200, 195, 0.18);
+
+  pointer-events: none;
+}
+
+/* SATELLITES */
+.planet--satellites::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 7px;
+  top: 8%;
+  right: -12%;
+  border-radius: 2px;
+  background: #c7d9e8;
+  box-shadow: 0 0 8px rgba(180, 220, 255, 0.6);
+  transform: rotate(35deg);
+  pointer-events: none;
+}
+
+.planet--satellites::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  bottom: 5%;
+  left: -12%;
+  border-radius: 50%;
+  background: #a8caff;
+  box-shadow: 0 0 8px rgba(168, 202, 255, 0.6);
+  pointer-events: none;
+}
+
+/* ASTEROIDS */
+.planet--asteroids::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -16%;
+  background:
+    radial-gradient(circle, #b5a48a 0 4px, transparent 5px) 5% 20% / 100% 100%,
+    radial-gradient(circle, #8d806d 0 5px, transparent 6px) 85% 15% / 100% 100%,
+    radial-gradient(circle, #c4b49a 0 3px, transparent 4px) 90% 80% / 100% 100%,
+    radial-gradient(circle, #8d806d 0 4px, transparent 5px) 15% 85% / 100% 100%,
+    radial-gradient(circle, #c4b49a 0 3px, transparent 4px) 45% 0% / 100% 100%,
+    radial-gradient(circle, #a89578 0 4px, transparent 5px) 55% 100% / 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* STORM PLANET */
+.planet--storm .planet-surface {
+  background: linear-gradient(
+    145deg,
+    #8299aa,
+    #526c86 45%,
+    var(--planet-accent) 75%,
+    #43566b
+  );
+}
+
+.planet--storm .planet-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(235, 245, 250, 0.5) 0 8%,
+      transparent 24%
+    ),
+    radial-gradient(
+      ellipse at 75% 42%,
+      rgba(180, 200, 215, 0.35) 0 12%,
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 40% 75%,
+      rgba(220, 230, 240, 0.3) 0 10%,
+      transparent 25%
+    ),
+    repeating-linear-gradient(
+      170deg,
+      transparent 0 9px,
+      rgba(220, 235, 245, 0.16) 10px 14px,
+      rgba(20, 35, 55, 0.16) 15px 20px,
+      transparent 21px 29px
+    );
+  background-size:
+    150% 150%,
+    160% 160%,
+    140% 140%,
+    200% 100%;
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* TOOLTIP HUD */
+.planet-tooltip {
+  position: absolute;
+  z-index: 3;
+  left: 78%;
+  top: -18px;
+  width: 175px;
+  min-height: 76px;
+  padding: 13px 15px;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  color: #e2ffe8;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  background: rgba(8, 15, 11, 0.94);
+  border: 1px solid rgba(120, 255, 168, 0.5);
+  clip-path: polygon(
+    0 0,
+    94% 0,
+    100% 15%,
+    100% 100%,
+    6% 100%,
+    0 85%
+  );
+  box-shadow: inset 0 0 18px rgba(120, 255, 168, 0.04);
+  opacity: 1;
+  transform: translate(0, 0);
+  pointer-events: auto;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Static scanline texture instead of continuous animation */
+.planet-tooltip::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid transparent;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 7px,
+    rgba(120, 255, 168, 0.12) 8px 9px
+  );
+  box-shadow: inset 0 0 18px rgba(120, 255, 168, 0.08);
+}
+
+.planet-tooltip small,
+.planet-tooltip-name {
+  position: relative;
+  z-index: 1;
+}
+
+.planet-tooltip small {
+  display: block;
+  margin: 0;
+  color: #78ffa8;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.planet-tooltip-name {
+  display: block;
+}
+
+.planet:hover .planet-tooltip,
+.planet:focus-visible .planet-tooltip,
+.planet.selected .planet-tooltip {
+  border-color: rgba(120, 255, 168, 0.85);
+  box-shadow: 0 0 18px rgba(120, 255, 168, 0.25);
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .planet {
+    transform: scale(0.72);
+  }
+
+  .planet:hover,
+  .planet.selected {
+    transform: scale(0.78);
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

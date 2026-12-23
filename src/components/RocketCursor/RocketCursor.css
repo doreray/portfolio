@@ -1,0 +1,87 @@
+.rocket-cursor {
+  --flame-length: 8px;
+  --flame-scale: .35;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  transition: opacity 120ms ease;
+  will-change: left, top, transform;
+}
+
+.rocket-body {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 5px rgba(224, 175, 14, .45));
+}
+
+.rocket-window {
+  fill: #78ffd6;
+  transition: fill 120ms ease;
+}
+
+.rocket-cursor.is-hovering .rocket-window {
+  fill: #ff6b3d !important;
+}
+
+.rocket-shell,
+.rocket-wings {
+  transition: fill 120ms ease;
+}
+
+.rocket-cursor.is-hovering .rocket-shell {
+  fill: #c3c7c4;
+}
+
+.rocket-cursor.is-hovering .rocket-wings {
+  fill: #f01010;
+}
+
+.rocket-cursor.is-hovering .rocket-body {
+  filter: drop-shadow(0 0 7px rgba(255, 107, 61, .72));
+}
+
+.rocket-flame {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 40px;
+  width: 11px;
+  height: var(--flame-length);
+  transform: translateX(-50%) scaleY(var(--flame-scale));
+  transform-origin: top;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  transition: height 70ms linear, opacity 70ms linear;
+  opacity: .72;
+}
+
+.rocket-flame-outer {
+  background: #e0af0e;
+  box-shadow: 0 0 12px #e0af0e;
+}
+
+.rocket-flame-inner {
+  width: 6px;
+  background: #e0af0e;
+  opacity: .9;
+}
+
+.rocket-cursor.is-moving .rocket-flame {
+  animation: exhaust-flicker 90ms infinite alternate;
+}
+
+@keyframes exhaust-flicker {
+  to { filter: brightness(1.35); }
+}
+
+@media (pointer: coarse) {
+  .rocket-cursor { display: none; }
+}

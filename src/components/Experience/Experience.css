@@ -1,0 +1,106 @@
+.experience {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  padding: 112px 10vw 70px;
+  background:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    #080b0a;
+  background-size: 100% 64px;
+}
+
+.experience-heading {
+  margin-bottom: 52px;
+}
+
+.experience-list {
+  display: grid;
+  border-top: 1px solid rgba(224,175,14,.35);
+}
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  min-height: 150px;
+  border-bottom: 1px solid rgba(224,175,14,.35);
+}
+
+.company-logo {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  overflow: visible;
+  background: transparent;
+}
+
+.company-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.company-logo--wide {
+  width: 112px;
+  height: 72px;
+}
+
+.company-logo--msu {
+  width: 82px;
+  height: 82px;
+}
+
+.experience-copy h3 {
+  margin: 0 0 8px;
+  color: #eef4ed;
+  font-family: 'Tomorrow', sans-serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 400;
+}
+
+.experience-company,
+.experience-entry time {
+  margin: 0;
+  color: #b9c1bc;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.experience-entry time {
+  color: #e0af0e;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .experience {
+    padding: 96px 24px 48px;
+  }
+
+  .experience-entry {
+    grid-template-columns: 72px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+  }
+
+  .company-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .company-logo--wide {
+    width: 92px;
+  }
+
+  .company-logo--msu {
+    width: 68px;
+    height: 68px;
+  }
+
+  .experience-entry time {
+    grid-column: 2;
+    text-align: left;
+  }
+}

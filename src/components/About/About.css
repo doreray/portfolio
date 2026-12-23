@@ -1,0 +1,133 @@
+.about {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: minmax(260px, .75fr) minmax(420px, 1.25fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 120px);
+  padding: 110px 10vw 70px;
+  background:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    #0a0d0c;
+  background-size: 64px 64px;
+}
+
+.about-photo {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  justify-self: end;
+  overflow: hidden;
+  border: 1px solid #e0af0e;
+  background: #111512;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.about-details {
+  max-width: 620px;
+}
+
+.about-details .eyebrow {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.about-facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.about-facts > div {
+  display: grid;
+  grid-template-columns: minmax(120px, .42fr) 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid #e0af0e
+}
+
+.about-facts dt {
+  color: #e0af0e;
+  font-family: 'Tomorrow', sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.about-facts dd {
+  margin: 0;
+  color: #eef4ed;
+  font-family: 'Afacad Flux', sans-serif;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.about-facts dd span {
+  display: block;
+  color: #b9c1bc;
+  font-family: 'Afacad Flux', sans-serif;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.about-facts .socials-row {
+  align-items: center;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.social-links a {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  text-decoration: none;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  transform: translateY(-4px);
+  opacity: .72;
+}
+
+.social-links img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+@media (max-width:800px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 96px 24px 48px;
+  }
+
+  .about-photo {
+    justify-self: start;
+    width: min(100%, 360px);
+  }
+
+  .about-facts > div {
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+  }
+
+  .about-facts dd {
+    font-size: 16px;
+  }
+}

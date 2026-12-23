@@ -1,0 +1,116 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 10vw 0;
+  background:
+    radial-gradient(circle at 78% 38%,rgba(92,128,108,.16),transparent 27%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+    #080b0a;
+  background-size: auto,64px 64px,64px 64px,auto;
+}
+
+.intro::after {
+  content: '';
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(224,175,14,.16);
+  border-radius: 50%;
+  box-shadow: inset 0 0 80px rgba(224,175,14,.035);
+}
+
+.intro h1 {
+  max-width: 950px;
+  margin: 22px 0 30px;
+  font-family: 'Tomorrow', sans-serif;
+  font-size: clamp(58px,8vw,118px);
+  font-weight: 300;
+  letter-spacing: -.065em;
+  line-height: .86;
+}
+
+.intro h1 em {
+  color: #e0af0e;
+  font-family: 'Tomorrow', sans-serif;
+  font-weight: 400;
+}
+
+.intro-copy {
+  max-width: 560px;
+  margin: 0 0 38px 7px;
+  color: #aeb9b1;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.intro-copy strong {
+  color: #e08e13;
+  font-weight: 600;
+}
+
+.intro-copy em {
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #18453B;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.explore-link {
+  width: fit-content;
+  margin-left: 7px;
+  position: relative;
+  padding-bottom: 8px;
+  color: #e0af0e;
+  font-family: 'DM Mono',monospace;
+  font-size: 11px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  transition: transform .25s ease;
+}
+
+.explore-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #e0af0e;
+  transform-origin: center;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.explore-link:hover,
+.explore-link:focus-visible {
+  transform: translateY(5px);
+}
+
+.explore-link:hover::after,
+.explore-link:focus-visible::after {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.explore-link span { margin-left: 28px; }
+
+.intro-actions {
+  display: flex;
+  gap: 32px;
+  margin-left: 7px;
+}
+
+.intro-actions .explore-link {
+  margin-left: 0;
+}
+
+@media (max-width:800px) {
+  .intro { padding: 72px 24px 0; }
+  .intro h1 { font-size: clamp(48px,15vw,72px); }
+  .intro-copy { font-size: 16px; }
+  .intro-actions { flex-direction: column; gap: 18px; }
+}
