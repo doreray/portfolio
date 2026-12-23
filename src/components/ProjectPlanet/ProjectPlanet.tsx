@@ -58,11 +58,13 @@ function getMoonStyle(name: string, planetSize: number): CSSProperties {
   const angle = (angles[hash % angles.length] * Math.PI) / 180
   const distance = planetSize * (0.68 + ((hash % 4) * 0.11))
   const moonSize = planetSize * (0.14 + ((hash % 5) * 0.025))
+  const x = Math.cos(angle) * (distance / planetSize) * 10
+  const y = Math.sin(angle) * (distance / planetSize) * 10
 
   return {
-    '--moon-size': `${moonSize}px`,
-    '--moon-x': `${Math.cos(angle) * distance}px`,
-    '--moon-y': `${Math.sin(angle) * distance}px`,
+    '--moon-size': `clamp(5px, ${((moonSize / planetSize) * 10).toFixed(2)}vw, ${moonSize}px)`,
+    '--moon-x': `clamp(-${distance}px, ${x < 0 ? '-' : ''}${Math.abs(x).toFixed(2)}vw, ${distance}px)`,
+    '--moon-y': `clamp(-${distance}px, ${y < 0 ? '-' : ''}${Math.abs(y).toFixed(2)}vw, ${distance}px)`,
   } as CSSProperties
 }
 
@@ -106,7 +108,9 @@ function ProjectPlanet({ project, selected, onSelect }: ProjectPlanetProps) {
 
       <span className="planet-tooltip">
         <small>Planet identified</small>
-        <span className="planet-tooltip-name">{project.name}</span>
+        <span className="planet-tooltip-name">
+          {project.name.replace(/\s[-–]\sCSE\s\d+\s*$/i, '')}
+        </span>
       </span>
     </button>
   )

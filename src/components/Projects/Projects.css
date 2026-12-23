@@ -382,7 +382,7 @@
     right: auto;
     bottom: auto;
     left: 50%;
-    width: calc(80% - 32px);
+    width: 92vw;
     height: auto;
     max-height: 88vh;
     transform: translate(-50%, -50%);
@@ -424,6 +424,7 @@
   }
 
   .tech-list {
+    width: 92%;
     margin-bottom: 10px;
   }
 
